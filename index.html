@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob: https:;">
+  <title>MD Reader</title>
+  <link rel="stylesheet" id="hljs-theme-dark" href="./vendor/github-dark.min.css" />
+  <link rel="stylesheet" id="hljs-theme-light" href="./vendor/github.min.css" disabled />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Activity bar -->
+    <div id="activity-bar">
+      <button class="action-btn" id="btn-open-folder" title="Open Folder">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M10 4H2v16h20V6H12L10 4zm0 4l-2 0V6H4v4h6V8zm8 6h-6v-2h6v2zm-8 4H4v-2h6v2zm8-8H4V8h12v2z"/></svg>
+      </button>
+      <button class="action-btn" id="btn-toggle-sidebar" title="Toggle Sidebar (Ctrl+B)" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 5h18v14H3V5zm2 12h14V7H5v10z"/></svg>
+      </button>
+      <button class="action-btn" id="btn-new-file" title="New File" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+      </button>
+      <button class="action-btn" id="btn-save" title="Save (Ctrl+S)" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V7l-4-4zm-5 16a3 3 0 110-6 3 3 0 010 6zm3-10H5V5h10v4z"/></svg>
+      </button>
+      <div class="spacer"></div>
+      <button class="action-btn" id="btn-split" title="Toggle Split (second pane)" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 3h8v18H3V3zm10 0h8v18h-8V3z"/></svg>
+      </button>
+      <button class="action-btn" id="btn-theme" title="Toggle Theme">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 01-1.36.17A5.39 5.39 0 0112.1 6.5c0-.46.06-.92.17-1.36A5.4 5.4 0 0112 3z"/></svg>
+      </button>
+    </div>
+
+    <!-- Sidebar (file tree) -->
+    <div id="sidebar">
+      <div id="sidebar-header">
+        <span id="sidebar-title">EXPLORER</span>
+      </div>
+      <div id="sidebar-empty">Open a folder to begin</div>
+      <div id="tree-container"></div>
+    </div>
+    <div id="sidebar-resizer"></div>
+
+    <!-- Main editor area -->
+    <div id="main-area">
+      <div id="panes">
+        <!-- pane 1 -->
+        <div class="pane" data-pane="0">
+          <div class="tab-bar"></div>
+          <div class="pane-body"></div>
+        </div>
+        <!-- pane 2 (hidden by default) -->
+        <div class="pane hidden" data-pane="1">
+          <div class="tab-bar"></div>
+          <div class="pane-body"></div>
+        </div>
+      </div>
+      <div id="status-bar">
+        <span id="status-folder"></span>
+        <span id="status-info"></span>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="file-input" accept=".md,.markdown" hidden />
+
+  <script src="./node_modules/marked/marked.min.js"></script>
+  <script src="./node_modules/dompurify/dist/purify.min.js"></script>
+  <script src="./vendor/highlight.min.js"></script>
+  <script src="./renderer.js"></script>
+</body>
+</html>

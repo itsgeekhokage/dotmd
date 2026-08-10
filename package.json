@@ -1,0 +1,21 @@
+{
+  "name": "md-reader",
+  "version": "1.0.0",
+  "description": "Desktop Markdown reader with folder tree, tabs, and split editor/preview",
+  "main": "main.js",
+  "author": "",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-packager . \"MD Reader\" --platform=win32 --arch=x64 --out=release --overwrite --asar --prune --ignore=\"(release|\\.gitignore)\""
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-packager": "^17.1.2"
+  },
+  "dependencies": {
+    "marked": "^13.0.0",
+    "highlight.js": "^11.10.0",
+    "dompurify": "^3.1.5"
+  }
+}
