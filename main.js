@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, screen, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const fsp = require('fs/promises');
@@ -33,6 +33,34 @@ function createWindow() {
   if (process.argv.includes('--dev')) {
     mainWindow.webContents.openDevTools();
   }
+
+  // Open external links in the OS default browser; block in-window navigation.
+  mainWindow.webContents.on('will-navigate', (e, url) => {
+    if (url && !url.startsWith('file://')) {
+      e.preventDefault();
+      shell.openExternal(url);
+    }
+  });
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url && !url.startsWith('file://')) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+
+  // Zoom controls
+  ipcMain.handle('win:zoomIn', () => {
+    const lvl = mainWindow.webContents.getZoomLevel();
+    mainWindow.webContents.setZoomLevel(Math.min(5, lvl + 0.5));
+  });
+  ipcMain.handle('win:zoomOut', () => {
+    const lvl = mainWindow.webContents.getZoomLevel();
+    mainWindow.webContents.setZoomLevel(Math.max(-3, lvl - 0.5));
+  });
+  ipcMain.handle('win:zoomReset', () => {
+    mainWindow.webContents.setZoomLevel(0);
+  });
+  ipcMain.handle('shell:openExternal', (e, url) => {
+    if (url && /^https?:\/\//i.test(url)) shell.openExternal(url);
+  });
 }
 
 app.whenReady().then(createWindow);

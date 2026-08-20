@@ -373,6 +373,18 @@ function buildViewer(paneIdx, file) {
   wrap.appendChild(tb);
   wrap.appendChild(contentRow);
 
+  // Intercept link clicks inside preview -> open in OS default browser
+  pv.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#')) return; // allow in-page anchors
+    e.preventDefault();
+    if (window.api && window.api.openExternal) {
+      window.api.openExternal(href);
+    }
+  });
+
   // Ctrl+S handler scoped (global handler also active)
   ta.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
@@ -502,6 +514,8 @@ $('#btn-save').addEventListener('click', saveActive);
 $('#btn-split').addEventListener('click', toggleSplit);
 $('#btn-toggle-sidebar').addEventListener('click', toggleSidebar);
 $('#btn-theme').addEventListener('click', toggleTheme);
+$('#btn-zoom-in').addEventListener('click', () => window.api.zoomIn());
+$('#btn-zoom-out').addEventListener('click', () => window.api.zoomOut());
 $('#btn-new-file').addEventListener('click', async () => {
   if (!state.folderPath) return;
   const name = 'untitled-' + Date.now() + '.md';
@@ -523,6 +537,16 @@ document.addEventListener('keydown', (e) => {
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
     e.preventDefault(); toggleSidebar();
+  }
+  // Zoom: Ctrl+= / Ctrl+Plus / Ctrl+- / Ctrl+0
+  if ((e.ctrlKey || e.metaKey) && (e.key === '=' || e.key === '+')) {
+    e.preventDefault(); window.api.zoomIn();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === '-') {
+    e.preventDefault(); window.api.zoomOut();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === '0') {
+    e.preventDefault(); window.api.zoomReset();
   }
 });
 
